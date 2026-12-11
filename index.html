@@ -670,58 +670,6 @@
     "\u72EC\u7ACB\u822A\u53F8": { bg: "bg-slate-500/15 text-slate-300 border-slate-500/30", lightBg: "bg-slate-100 text-slate-700 border-slate-300", dot: "bg-slate-400", en: "Independent" }
   };
   
-  var HOT_AIRPORTS = ["PEK", "PVG", "CAN", "SZX", "JFK", "NRT", "HKG", "ICN", "SIN", "DXB", "LHR", "CDG"];
-  var HOT_AIRLINES = ["CA", "MU", "CZ", "HU", "EK", "SQ", "QR", "TK", "LH", "AF", "NH", "KE"];
-  var FLAG_MAP = {"中国": "🇨🇳", "美国": "🇺🇸", "日本": "🇯🇵", "中国香港": "🇭🇰", "韩国": "🇰🇷", "新加坡": "🇸🇬", "阿联酋": "🇦🇪", "英国": "🇬🇧", "法国": "🇫🇷"};
-  var COUNTRY_EN_MAP = {"中国": "China", "阿联酋": "United Arab Emirates", "新加坡": "Singapore", "卡塔尔": "Qatar", "土耳其": "Turkey", "德国": "Germany", "法国": "France", "日本": "Japan", "韩国": "Republic of Korea"};
-  function hotList(list, codes) {
-    var byCode = {};
-    list.forEach(function (x) { byCode[x.iata] = x; });
-    var out = [];
-    codes.forEach(function (c) { if (byCode[c]) out.push(byCode[c]); });
-    return out;
-  }
-  function HotAirportCard(props) {
-    var ap = props.ap, idx = props.idx;
-    var flag = FLAG_MAP[ap.country] || "";
-    return import_react3.default.createElement("div", {
-      key: ap.iata,
-      onClick: function () { props.onSelect(ap); },
-      className: "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-sky-300 transition cursor-pointer"
-    },
-      import_react3.default.createElement("div", { className: "flex items-center gap-2" },
-        import_react3.default.createElement("span", { className: "inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#2196F3] text-white font-mono font-bold text-sm tracking-wide" }, ap.iata),
-        idx === 0 ? import_react3.default.createElement("span", { className: "text-[11px] px-1.5 py-0.5 rounded-md bg-[#fdecec] text-[#e5484d] font-medium" }, "热门") : null
-      ),
-      import_react3.default.createElement("h3", { className: "font-bold text-[15px] leading-snug text-slate-900 mt-3" }, ap.nameZh),
-      import_react3.default.createElement("p", { className: "text-[13px] text-slate-500 truncate mt-0.5" }, ap.nameEn),
-      import_react3.default.createElement("p", { className: "text-[13px] text-slate-500 mt-1.5 flex items-center gap-1.5" },
-        import_react3.default.createElement("span", null, flag),
-        import_react3.default.createElement("span", null, ap.country + " · " + ap.city + " · ICAO " + ap.icao)
-      )
-    );
-  }
-  function HotAirlineCard(props) {
-    var al = props.al, idx = props.idx;
-    var countryEn = COUNTRY_EN_MAP[al.country] || al.country;
-    return import_react3.default.createElement("div", {
-      key: al.iata,
-      onClick: function () { props.onSelect(al); },
-      className: "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-sky-300 transition cursor-pointer"
-    },
-      import_react3.default.createElement("div", { className: "flex items-center gap-2" },
-        import_react3.default.createElement("span", { className: "inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#2196F3] text-white font-mono font-bold text-sm tracking-wide" }, al.iata),
-        idx === 0 ? import_react3.default.createElement("span", { className: "text-[11px] px-1.5 py-0.5 rounded-md bg-[#fdecec] text-[#e5484d] font-medium" }, "热门") : null
-      ),
-      import_react3.default.createElement("h3", { className: "font-bold text-[15px] leading-snug text-slate-900 mt-3" },
-        al.nameZh,
-        al.prefix ? import_react3.default.createElement("span", { className: "ml-2 text-[13px] font-medium text-slate-400 font-mono" }, al.prefix) : null
-      ),
-      import_react3.default.createElement("p", { className: "text-[13px] text-slate-500 truncate mt-0.5" }, al.nameEn),
-      import_react3.default.createElement("p", { className: "text-[13px] text-slate-500 mt-1.5" }, countryEn)
-    );
-  }
-
   function apMatchScore(ap, q) {
     if (!q) return 0;
     var iata = (ap.iata || "").toLowerCase();
@@ -1027,16 +975,15 @@ function App() {
         className: `px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${selectedAlliance === a ? "bg-amber-500 text-slate-950 font-semibold shadow-sm" : darkMode ? "bg-slate-800/70 text-slate-400 hover:text-slate-200" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`
       },
       a
-    ))))), ["all", "airports", "airlines"].includes(activeTab) && /* @__PURE__ */ import_react3.default.createElement("div", { className: "space-y-8" }, (activeTab === "all" || activeTab === "airports") && /* @__PURE__ */ import_react3.default.createElement("section", null, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "w-2 h-5 rounded-full bg-sky-500" }), /* @__PURE__ */ import_react3.default.createElement("h2", { className: "text-lg font-bold tracking-tight flex items-center gap-2" }, /* @__PURE__ */ import_react3.default.createElement("span", null, (activeTab === "all" && !searchQuery) ? "热门机场" : "\u673A\u573A\u4EE3\u7801\u540D\u5F55 (IATA \u4E09\u5B57\u7801 / ICAO \u56DB\u5B57\u7801)"), /* @__PURE__ */ (activeTab === "all" && !searchQuery) ? null : import_react3.default.createElement("span", { className: "text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30" }, filteredAirports.length, " \u5EA7\u673A\u573A"))), activeTab === "all" && filteredAirports.length > 9 && /* @__PURE__ */ import_react3.default.createElement(
+    ))))), ["all", "airports", "airlines"].includes(activeTab) && /* @__PURE__ */ import_react3.default.createElement("div", { className: "space-y-8" }, (activeTab === "all" || activeTab === "airports") && /* @__PURE__ */ import_react3.default.createElement("section", null, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "w-2 h-5 rounded-full bg-sky-500" }), /* @__PURE__ */ import_react3.default.createElement("h2", { className: "text-lg font-bold tracking-tight flex items-center gap-2" }, /* @__PURE__ */ import_react3.default.createElement("span", null, "\u673A\u573A\u4EE3\u7801\u540D\u5F55 (IATA \u4E09\u5B57\u7801 / ICAO \u56DB\u5B57\u7801)"), /* @__PURE__ */ import_react3.default.createElement("span", { className: "text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30" }, filteredAirports.length, " \u5EA7\u673A\u573A"))), activeTab === "all" && filteredAirports.length > 9 && /* @__PURE__ */ import_react3.default.createElement(
       "button",
       {
         onClick: () => setActiveTab("airports"),
-        className: `text-xs flex items-center gap-1 font-medium px-3 py-1.5 rounded-lg border transition ${darkMode ? "border-sky-500/40 text-sky-300 hover:bg-sky-500/10" : "border-[#2196F3] bg-white text-[#1e88e5] hover:bg-sky-50"}`
+        className: "text-xs text-sky-400 hover:text-sky-300 flex items-center gap-1 font-medium"
       },
       "\u67E5\u770B\u5168\u90E8\u673A\u573A ",
       /* @__PURE__ */ import_react3.default.createElement(ChevronRight, { className: "w-3.5 h-3.5" })
-    )), filteredAirports.length === 0 ? /* @__PURE__ */ import_react3.default.createElement("div", { className: `rounded-xl p-8 text-center border ${darkMode ? "bg-slate-900/40 border-slate-800" : "bg-white border-slate-200"}` }, /* @__PURE__ */ import_react3.default.createElement("p", { className: "text-sm text-slate-400" }, "\u672A\u627E\u5230\u5339\u914D\u7684\u673A\u573A\u4EE3\u7801\uFF0C\u8BF7\u5C1D\u8BD5\u641C\u7D22\u5176\u4ED6\u4E09\u5B57\u7801\u6216\u70B9\u51FB\u53F3\u4E0A\u89D2\u201C\u65B0\u589E\u4EE3\u7801\u201D\u3002")) : /* @__PURE__ */ import_react3.default.createElement("div", { className: (activeTab === "all" && !searchQuery ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4") }, (activeTab === "all" && !searchQuery ? hotList(filteredAirports, HOT_AIRPORTS) : filteredAirports.slice(0, 60)).map((ap, _i) => {
-      if (activeTab === "all" && !searchQuery) return HotAirportCard({ ap: ap, idx: _i, onSelect: function (item) { setSelectedItem({ type: "airport", data: item }); } });
+    )), filteredAirports.length === 0 ? /* @__PURE__ */ import_react3.default.createElement("div", { className: `rounded-xl p-8 text-center border ${darkMode ? "bg-slate-900/40 border-slate-800" : "bg-white border-slate-200"}` }, /* @__PURE__ */ import_react3.default.createElement("p", { className: "text-sm text-slate-400" }, "\u672A\u627E\u5230\u5339\u914D\u7684\u673A\u573A\u4EE3\u7801\uFF0C\u8BF7\u5C1D\u8BD5\u641C\u7D22\u5176\u4ED6\u4E09\u5B57\u7801\u6216\u70B9\u51FB\u53F3\u4E0A\u89D2\u201C\u65B0\u589E\u4EE3\u7801\u201D\u3002")) : /* @__PURE__ */ import_react3.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, (activeTab === "all" && !searchQuery ? filteredAirports.slice(0, 12) : filteredAirports.slice(0, 60)).map((ap) => {
       const isBookmarked = bookmarks.includes(`AIRPORT_${ap.iata}`);
       return /* @__PURE__ */ import_react3.default.createElement(
         "div",
@@ -1068,16 +1015,15 @@ function App() {
           /* @__PURE__ */ import_react3.default.createElement(Star, { className: `w-3.5 h-3.5 ${isBookmarked ? "fill-amber-400" : ""}` })
         ))), /* @__PURE__ */ import_react3.default.createElement("div", { className: "mb-3" }, /* @__PURE__ */ import_react3.default.createElement("h3", { className: "font-bold text-base leading-snug truncate" }, ap.nameZh), /* @__PURE__ */ import_react3.default.createElement("p", { className: `text-xs truncate font-medium ${darkMode ? "text-slate-400" : "text-slate-500"}` }, ap.nameEn)), /* @__PURE__ */ import_react3.default.createElement("div", { className: `border-t border-dashed my-3 ${darkMode ? "border-slate-800" : "border-slate-200"}` }), /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center justify-between text-xs" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ import_react3.default.createElement(MapPin, { className: "w-3.5 h-3.5 text-sky-400 shrink-0" }), /* @__PURE__ */ import_react3.default.createElement("span", { className: "font-medium" }, ap.city, " \xB7 ", ap.country)), /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center gap-2 font-mono text-[11px]" }, /* @__PURE__ */ import_react3.default.createElement("span", { className: `px-1.5 py-0.5 rounded ${darkMode ? "bg-slate-800 text-slate-300" : "bg-slate-100 text-slate-600"}` }, ap.region), /* @__PURE__ */ import_react3.default.createElement("span", { className: darkMode ? "text-slate-400" : "text-slate-500" }, ap.tz))))
       );
-    }))), (activeTab === "all" || activeTab === "airlines") && /* @__PURE__ */ import_react3.default.createElement("section", null, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "w-2 h-5 rounded-full bg-amber-400" }), /* @__PURE__ */ import_react3.default.createElement("h2", { className: "text-lg font-bold tracking-tight flex items-center gap-2" }, /* @__PURE__ */ import_react3.default.createElement("span", null, (activeTab === "all" && !searchQuery) ? "热门航空公司" : "\u822A\u7A7A\u516C\u53F8\u4EE3\u7801\u540D\u5F55 (IATA \u4E8C\u5B57\u7801 / ICAO \u4E09\u5B57\u7801 / \u65E0\u7EBF\u7535\u547C\u53F7)"), /* @__PURE__ */ (activeTab === "all" && !searchQuery) ? null : import_react3.default.createElement("span", { className: "text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30" }, filteredAirlines.length, " \u5BB6\u822A\u53F8"))), activeTab === "all" && filteredAirlines.length > 9 && /* @__PURE__ */ import_react3.default.createElement(
+    }))), (activeTab === "all" || activeTab === "airlines") && /* @__PURE__ */ import_react3.default.createElement("section", null, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "w-2 h-5 rounded-full bg-amber-400" }), /* @__PURE__ */ import_react3.default.createElement("h2", { className: "text-lg font-bold tracking-tight flex items-center gap-2" }, /* @__PURE__ */ import_react3.default.createElement("span", null, "\u822A\u7A7A\u516C\u53F8\u4EE3\u7801\u540D\u5F55 (IATA \u4E8C\u5B57\u7801 / ICAO \u4E09\u5B57\u7801 / \u65E0\u7EBF\u7535\u547C\u53F7)"), /* @__PURE__ */ import_react3.default.createElement("span", { className: "text-xs font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30" }, filteredAirlines.length, " \u5BB6\u822A\u53F8"))), activeTab === "all" && filteredAirlines.length > 9 && /* @__PURE__ */ import_react3.default.createElement(
       "button",
       {
         onClick: () => setActiveTab("airlines"),
-        className: `text-xs flex items-center gap-1 font-medium px-3 py-1.5 rounded-lg border transition ${darkMode ? "border-amber-500/40 text-amber-300 hover:bg-amber-500/10" : "border-amber-500 bg-white text-amber-600 hover:bg-amber-50"}`
+        className: "text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-medium"
       },
       "\u67E5\u770B\u5168\u90E8\u822A\u53F8 ",
       /* @__PURE__ */ import_react3.default.createElement(ChevronRight, { className: "w-3.5 h-3.5" })
-    )), filteredAirlines.length === 0 ? /* @__PURE__ */ import_react3.default.createElement("div", { className: `rounded-xl p-8 text-center border ${darkMode ? "bg-slate-900/40 border-slate-800" : "bg-white border-slate-200"}` }, /* @__PURE__ */ import_react3.default.createElement("p", { className: "text-sm text-slate-400" }, "\u672A\u627E\u5230\u5339\u914D\u7684\u822A\u7A7A\u516C\u53F8\uFF0C\u8BF7\u5C1D\u8BD5\u66F4\u6362\u7B5B\u9009\u6761\u4EF6\u6216\u641C\u7D22\u8BCD\u3002")) : /* @__PURE__ */ import_react3.default.createElement("div", { className: (activeTab === "all" && !searchQuery ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4") }, (activeTab === "all" && !searchQuery ? hotList(filteredAirlines, HOT_AIRLINES) : filteredAirlines.slice(0, 60)).map((al, _i) => {
-      if (activeTab === "all" && !searchQuery) return HotAirlineCard({ al: al, idx: _i, onSelect: function (item) { setSelectedItem({ type: "airline", data: item }); } });
+    )), filteredAirlines.length === 0 ? /* @__PURE__ */ import_react3.default.createElement("div", { className: `rounded-xl p-8 text-center border ${darkMode ? "bg-slate-900/40 border-slate-800" : "bg-white border-slate-200"}` }, /* @__PURE__ */ import_react3.default.createElement("p", { className: "text-sm text-slate-400" }, "\u672A\u627E\u5230\u5339\u914D\u7684\u822A\u7A7A\u516C\u53F8\uFF0C\u8BF7\u5C1D\u8BD5\u66F4\u6362\u7B5B\u9009\u6761\u4EF6\u6216\u641C\u7D22\u8BCD\u3002")) : /* @__PURE__ */ import_react3.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" }, (activeTab === "all" && !searchQuery ? filteredAirlines.slice(0, 9) : filteredAirlines.slice(0, 60)).map((al) => {
       const allianceStyle = ALLIANCE_STYLES[al.alliance] || ALLIANCE_STYLES["\u72EC\u7ACB\u822A\u53F8"];
       const isBookmarked = bookmarks.includes(`AIRLINE_${al.iata}`);
       return /* @__PURE__ */ import_react3.default.createElement(
